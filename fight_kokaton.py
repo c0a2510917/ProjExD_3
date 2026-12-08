@@ -169,8 +169,8 @@ def main():
     # bomb = Bomb((255, 0, 0), 10)
     bombs = [Bomb((255, 0, 0), 10) for _ in range(NUM_OF_BOMBS)]
     # beam = None  # ゲーム初期化時にはビームは存在しない
-    beams = list()
-    score = Score()
+    beams = list()  # 複数のbeamを扱うためlistで管理
+    score = Score()  # scoreインスタンスの作成
     clock = pg.time.Clock()
     tmr = 0
     while True:
@@ -196,7 +196,7 @@ def main():
         for i, bomb in enumerate(bombs): 
             if bomb is not None:
                 for j, beam in enumerate(beams):
-                    if beam is not None and beam.rct.colliderect(bomb.rct):  # ビームがボムに当たる消滅させる
+                    if beam is not None and beam.rct.colliderect(bomb.rct):  # ヒットしたbeamとbombを消滅させる（Noneに置き換える）
                             beams [j] = None
                             bombs[i] = None
                             bird.change_img(6, screen)
@@ -211,7 +211,7 @@ def main():
         bird.update(key_lst, screen) 
         for bomb in bombs:
             bomb.update(screen)
-        for beam in beams:
+        for beam in beams:  # beamsを一つづつupdateする
             beam.update(screen)
         score.update(screen)
         pg.display.update()
