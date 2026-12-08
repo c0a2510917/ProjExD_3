@@ -141,6 +141,9 @@ class Bomb:
         screen.blit(self.img, self.rct)
 
 class Score:
+    """
+    Scoreに関するクラス
+    """
     def __init__(self):
         self.fonto = pg.font.Font(None, 50)
         self.color = (0, 0, 255)
@@ -150,6 +153,10 @@ class Score:
         self.rct.center = (100, HEIGHT-50)
 
     def update(self, screen: pg.Surface):
+        """
+        引数：screen(pg.Surface)
+        内容：scoreの値を更新し，screenにblitする
+        """
         self.img = self.fonto.render(f"Score{self.score}", 0, self.color)
         screen.blit(self.img, self.rct)
 
